@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IIT Guwahati — DS & AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Outfit:wght@700&display=swap" rel="stylesheet"/>
+<style>
+/* ── TOKENS ── */
+:root {
+  --white:   #ffffff;
+  --off:     #fafaf9;
+  --rule:    #e8e8e6;
+  --rule2:   #d0d0cc;
+  --ink:     #111110;
+  --ink2:    #3a3a38;
+  --ink3:    #888884;
+  --ink4:    #b8b8b4;
+  --red:     #c0392b;
+  --red-bg:  #fdf3f2;
+  --amber:   #c47d00;
+  --amber-bg:#fdf8ee;
+  --stone:   #737368;
+  --stone-bg:#f4f4f2;
+  --ghost:   #f0f0ee;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--ink); color: var(--white); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-thumb { background: var(--rule2); }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+  padding: 0 48px;
+}
+.nav-i {
+  max-width: 1140px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 52px;
+}
+.nav-logo {
+  font-size: 12px; font-weight: 500; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--ink);
+}
+.nav-logo span { color: var(--red); }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a {
+  font-size: 11px; font-weight: 400; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink3);
+  transition: color .15s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-pill {
+  font-size: 11px; letter-spacing: .06em;
+  color: var(--ink3); border: 1px solid var(--rule2);
+  padding: 4px 12px; border-radius: 2px;
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 140px 48px 96px;
+  border-bottom: 1px solid var(--rule);
+}
+.hero-i { max-width: 1140px; margin: 0 auto; }
+.hero-tag {
+  font-size: 11px; font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink4);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 10px;
+  opacity: 0; animation: up .5s .05s ease forwards;
+}
+.hero-tag::before { content:''; width: 20px; height: 1px; background: var(--ink4); }
+.hero h1 {
+  font-size: clamp(52px, 7vw, 100px);
+  font-weight: 200;
+  letter-spacing: -.04em;
+  line-height: .97;
+  color: var(--ink);
+  margin-bottom: 40px;
+  opacity: 0; animation: up .6s .12s ease forwards;
+}
+.hero h1 em {
+  font-style: italic; font-weight: 200;
+  color: var(--red);
+}
+.hero-desc {
+  font-size: 15px; font-weight: 300; color: var(--ink3);
+  max-width: 440px; line-height: 1.75; margin-bottom: 56px;
+  opacity: 0; animation: up .6s .2s ease forwards;
+}
+@keyframes up {
+  from { opacity:0; transform: translateY(14px); }
+  to   { opacity:1; transform: none; }
+}
+
+/* stats bar */
+.stats {
+  display: flex; gap: 0;
+  border-top: 1px solid var(--rule);
+  opacity: 0; animation: up .6s .3s ease forwards;
+  max-width: 600px;
+}
+.stat {
+  flex: 1; padding: 20px 0 0; margin-right: 40px;
+}
+.stat:last-child { margin-right: 0; }
+.stat-n {
+  font-size: 40px; font-weight: 200; letter-spacing: -.04em;
+  color: var(--ink); line-height: 1;
+}
+.stat-n.r { color: var(--red); }
+.stat-l {
+  font-size: 11px; font-weight: 400; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink4); margin-top: 6px;
+}
+
+/* ── TOOLBAR ── */
+.toolbar {
+  position: sticky; top: 52px; z-index: 90;
+  background: rgba(255,255,255,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+  padding: 10px 48px;
+}
+.toolbar-i {
+  max-width: 1140px; margin: 0 auto;
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.filters { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+.fp {
+  font-size: 11px; font-weight: 400; letter-spacing: .08em;
+  text-transform: uppercase; padding: 5px 14px;
+  border: 1px solid var(--rule2); border-radius: 2px;
+  cursor: pointer; color: var(--ink3); background: transparent;
+  transition: all .12s; font-family: 'Outfit', sans-serif;
+}
+.fp:hover { background: var(--ghost); color: var(--ink); }
+.fp.on { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.fp.on[data-f=core]      { background: var(--red);    border-color: var(--red); }
+.fp.on[data-f=important] { background: var(--amber);  border-color: var(--amber); }
+.fp.on[data-f=medium]    { background: var(--stone);  border-color: var(--stone); }
+.fp.on[data-f=low]       { background: var(--ink3);   border-color: var(--ink3); }
+.search-box {
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--rule2); border-radius: 2px;
+  padding: 5px 14px; min-width: 200px; background: var(--white);
+}
+.search-box svg { opacity: .3; flex-shrink: 0; }
+.search-box input {
+  background: none; border: none; outline: none;
+  font-size: 12px; color: var(--ink); width: 100%;
+  font-family: 'Outfit', sans-serif; font-weight: 300;
+  letter-spacing: .02em;
+}
+.search-box input::placeholder { color: var(--ink4); }
+.vis-n {
+  font-size: 11px; letter-spacing: .06em; color: var(--ink4);
+  border: 1px solid var(--rule); padding: 5px 12px; border-radius: 2px;
+  font-family: 'Outfit', sans-serif; white-space: nowrap;
+  min-width: 64px; text-align: center;
+}
+
+/* ── LEGEND ── */
+.legend {
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 48px;
+  background: var(--off);
+}
+.legend-i {
+  max-width: 1140px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; gap: 20px; align-items: center;
+}
+.leg {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 11px; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--ink4);
+}
+.leg-d { width: 6px; height: 6px; border-radius: 50%; }
+
+/* ── MAIN ── */
+.main { max-width: 1140px; margin: 0 auto; padding: 64px 48px 120px; }
+
+/* year */
+.year-block { margin-bottom: 72px; }
+.year-hd {
+  display: grid; grid-template-columns: 36px 1fr auto;
+  align-items: baseline; gap: 16px;
+  margin-bottom: 24px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+}
+.year-no {
+  font-size: 11px; font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink4);
+}
+.year-name {
+  font-size: 18px; font-weight: 300; letter-spacing: -.02em;
+  color: var(--ink);
+}
+.year-cr {
+  font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink4);
+}
+
+/* tri grid */
+.tri-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.tri-card { background: var(--white); }
+.tri-head {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--rule);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.tri-name {
+  font-size: 11px; font-weight: 500; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.tri-cr {
+  font-size: 11px; letter-spacing: .04em; color: var(--ink4);
+}
+.tri-body { padding: 6px 10px 10px; }
+
+/* course */
+.course {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 8px;
+  margin-bottom: 2px;
+  border-left: 2px solid transparent;
+  transition: background .1s;
+  cursor: default;
+}
+.course:last-child { margin-bottom: 0; }
+.course.hidden { display: none; }
+.course:hover { background: var(--off); }
+.c-line {
+  width: 2px; min-height: 100%; border-radius: 1px;
+  flex-shrink: 0; margin-top: 4px; align-self: stretch;
+}
+.c-info { flex: 1; min-width: 0; }
+.c-name {
+  font-size: 12.5px; font-weight: 400; color: var(--ink);
+  line-height: 1.35; letter-spacing: -.01em;
+}
+.c-meta {
+  font-size: 10.5px; color: var(--ink4); margin-top: 2px;
+  letter-spacing: .04em;
+}
+.c-note { font-size: 10px; color: var(--ink4); font-style: italic; margin-top: 1px; }
+.c-tag {
+  font-size: 9.5px; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; padding: 2px 8px; border-radius: 2px;
+  flex-shrink: 0; margin-top: 2px; white-space: nowrap;
+  border: 1px solid;
+}
+.star { font-size: 10px; margin-left: 3px; }
+
+/* tier colours */
+.tc-core     { border-left-color: var(--red); }
+.tc-important{ border-left-color: var(--amber); }
+.tc-medium   { border-left-color: #b0a090; }
+.tc-low      { border-left-color: var(--rule2); }
+.ln-core     { background: var(--red); }
+.ln-important{ background: var(--amber); }
+.ln-medium   { background: #c0b8a8; }
+.ln-low      { background: var(--rule2); }
+.tag-core     { background: var(--red-bg);   border-color: #f0c4c0; color: var(--red); }
+.tag-important{ background: var(--amber-bg); border-color: #f0dda0; color: var(--amber); }
+.tag-medium   { background: var(--stone-bg); border-color: #ddddd8; color: var(--stone); }
+.tag-low      { background: var(--ghost);    border-color: var(--rule);  color: var(--ink4); }
+
+.tri-foot {
+  padding: 8px 18px 12px;
+  border-top: 1px solid var(--rule);
+  display: flex; gap: 16px;
+}
+.tf { font-size: 10.5px; color: var(--ink4); letter-spacing: .04em; }
+.tf b { color: var(--ink3); font-weight: 500; }
+
+/* ── ELECTIVES ── */
+.sec-hd {
+  display: grid; grid-template-columns: 36px 1fr auto;
+  align-items: baseline; gap: 16px;
+  margin-bottom: 24px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+}
+.elec-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-bottom: 72px; }
+.elec-card { background: var(--white); padding: 22px 24px; }
+.elec-card-hd {
+  font-size: 10.5px; font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 9px;
+}
+.elec-course {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 8px; margin-bottom: 2px;
+  transition: background .1s;
+}
+.elec-course:hover { background: var(--off); }
+.elec-course:last-child { margin-bottom: 0; }
+.ec-code { font-size: 10px; color: var(--ink4); margin-top: 2px; letter-spacing: .04em; }
+
+/* ── STRATEGY ── */
+.strat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-bottom: 2px; }
+.strat-col { background: var(--white); padding: 22px 24px; }
+.strat-col-hd {
+  font-size: 10.5px; font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink4);
+  margin-bottom: 14px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.si {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 12.5px; font-weight: 300; color: var(--ink2);
+  margin-bottom: 8px; line-height: 1.4; letter-spacing: -.01em;
+}
+.si:last-child { margin-bottom: 0; }
+.si-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+
+/* reality */
+.reality {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1px; background: var(--rule); border: 1px solid var(--rule);
+  margin-top: 1px;
+}
+.real-col { background: var(--off); padding: 22px 24px; }
+.real-icon { font-size: 18px; margin-bottom: 10px; display: block; }
+.real-t { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 5px; letter-spacing: -.01em; }
+.real-d { font-size: 12px; font-weight: 300; color: var(--ink3); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 20px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ft-l {
+  font-size: 11px; font-weight: 400; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink4);
+}
+.ft-r { font-size: 11px; color: var(--ink4); letter-spacing: .04em; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:860px){
+  nav,  .hero, .toolbar, .legend, .main, footer { padding-left: 20px; padding-right: 20px; }
+  .hero { padding-top: 96px; padding-bottom: 56px; }
+  .tri-grid, .elec-grid, .strat-grid, .reality { grid-template-columns: 1fr; }
+  .stats { flex-direction: column; gap: 20px; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-i">
+    <div class="nav-logo">IIT <span>G</span> · DS &amp; AI</div>
+    <div class="nav-links">
+      <a href="#y1">Year 1</a>
+      <a href="#y2">Year 2</a>
+      <a href="#y3">Year 3</a>
+      <a href="#y4">Year 4</a>
+      <a href="#elec">Electives</a>
+      <a href="#strategy">Strategy</a>
+    </div>
+    <div class="nav-pill">BSc Hons</div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-i">
+    <div class="hero-tag">IIT Guwahati · 4-year programme</div>
+    <h1>Data Science<br/>&amp; <em>Artificial</em><br/>Intelligence</h1>
+    <p class="hero-desc">12 trimesters. 40 courses. Every subject annotated with career priority so you know exactly where to invest your energy.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-n" id="svis">40</div><div class="stat-l">Visible</div></div>
+      <div class="stat"><div class="stat-n r">16</div><div class="stat-l">Core</div></div>
+      <div class="stat"><div class="stat-n">284</div><div class="stat-l">Credits</div></div>
+      <div class="stat"><div class="stat-n">3</div><div class="stat-l">Internships</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="legend">
+  <div class="legend-i">
+    <div class="leg"><div class="leg-d" style="background:var(--red);"></div><span style="color:var(--red);font-weight:500;">Core</span>&nbsp;must master</div>
+    <div class="leg"><div class="leg-d" style="background:var(--amber);"></div><span style="color:var(--amber);font-weight:500;">Important</span>&nbsp;strong impact</div>
+    <div class="leg"><div class="leg-d" style="background:var(--stone);"></div><span style="color:var(--stone);font-weight:500;">Medium</span>&nbsp;useful</div>
+    <div class="leg"><div class="leg-d" style="background:var(--ink4);"></div><span style="font-weight:500;">Low</span>&nbsp;just pass</div>
+    <div class="leg" style="margin-left:auto;">⭐ career-defining</div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="toolbar-i">
+    <div class="filters" id="filters">
+      <div class="fp on" data-f="all">All</div>
+      <div class="fp" data-f="core">Core</div>
+      <div class="fp" data-f="important">Important</div>
+      <div class="fp" data-f="medium">Medium</div>
+      <div class="fp" data-f="low">Low</div>
+    </div>
+    <div class="search-box">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="q" type="text" placeholder="Search courses…"/>
+    </div>
+    <div class="vis-n" id="vn">40 / 40</div>
+  </div>
+</div>
+
+<main class="main">
+
+<div class="year-block" id="y1">
+  <div class="year-hd">
+    <div class="year-no">01</div>
+    <div class="year-name">First Year</div>
+    <div class="year-cr">80 credits</div>
+  </div>
+  <div class="tri-grid" id="g1"></div>
+</div>
+
+<div class="year-block" id="y2">
+  <div class="year-hd">
+    <div class="year-no">02</div>
+    <div class="year-name">Second Year</div>
+    <div class="year-cr">79 credits</div>
+  </div>
+  <div class="tri-grid" id="g2"></div>
+</div>
+
+<div class="year-block" id="y3">
+  <div class="year-hd">
+    <div class="year-no">03</div>
+    <div class="year-name">Third Year</div>
+    <div class="year-cr">70 credits</div>
+  </div>
+  <div class="tri-grid" id="g3"></div>
+</div>
+
+<div class="year-block" id="y4">
+  <div class="year-hd">
+    <div class="year-no">04</div>
+    <div class="year-name">Fourth Year</div>
+    <div class="year-cr">70 credits</div>
+  </div>
+  <div class="tri-grid" id="g4"></div>
+</div>
+
+<!-- ELECTIVES -->
+<div id="elec">
+  <div class="sec-hd">
+    <div class="year-no">05</div>
+    <div class="year-name">Electives</div>
+    <div class="year-cr">Choose wisely</div>
+  </div>
+  <div class="elec-grid">
+    <div class="elec-card">
+      <div class="elec-card-hd" style="color:var(--red);">
+        <div class="leg-d" style="background:var(--red);"></div>
+        Must Take
+      </div>
+      <div class="elec-course">
+        <div class="c-line ln-core"></div>
+        <div class="c-info">
+          <div class="c-name">Deep Learning for Computer Vision ⭐</div>
+          <div class="ec-code">DA 326 · 6 credits</div>
+        </div>
+        <div class="c-tag tag-core">Core</div>
+      </div>
+    </div>
+    <div class="elec-card">
+      <div class="elec-card-hd" style="color:var(--amber);">
+        <div class="leg-d" style="background:var(--amber);"></div>
+        High Value
+      </div>
+      <div class="elec-course">
+        <div class="c-line ln-important"></div>
+        <div class="c-info">
+          <div class="c-name">Hardware-Aware Deep Learning</div>
+          <div class="ec-code">DAO 3021 · 6 credits</div>
+        </div>
+        <div class="c-tag tag-important">Important</div>
+      </div>
+    </div>
+    <div class="elec-card">
+      <div class="elec-card-hd" style="color:var(--stone);">
+        <div class="leg-d" style="background:var(--stone);"></div>
+        Interest-Based
+      </div>
+      <div class="elec-course">
+        <div class="c-line ln-medium"></div>
+        <div class="c-info">
+          <div class="c-name">Financial Valuation &amp; Portfolio Analytics</div>
+          <div class="ec-code">DA 361 · Finance / Quant track</div>
+        </div>
+        <div class="c-tag tag-medium">Medium</div>
+      </div>
+      <div class="elec-course" style="margin-top:4px;">
+        <div class="c-line ln-medium"></div>
+        <div class="c-info">
+          <div class="c-name">AI-based Wireless Communication</div>
+          <div class="ec-code">DA 354 · Telecom / IoT track</div>
+        </div>
+        <div class="c-tag tag-medium">Medium</div>
+      </div>
+    </div>
+    <div class="elec-card">
+      <div class="elec-card-hd" style="color:var(--ink4);">
+        <div class="leg-d" style="background:var(--ink4);"></div>
+        Low Priority
+      </div>
+      <div class="elec-course">
+        <div class="c-line ln-low"></div>
+        <div class="c-info">
+          <div class="c-name">Data Driven Digital Manufacturing</div>
+          <div class="ec-code">DAO 3062</div>
+        </div>
+        <div class="c-tag tag-low">Low</div>
+      </div>
+      <div class="elec-course" style="margin-top:4px;">
+        <div class="c-line ln-low"></div>
+        <div class="c-info">
+          <div class="c-name">Leadership Essentials</div>
+          <div class="ec-code">DAO 3063</div>
+        </div>
+        <div class="c-tag tag-low">Low</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STRATEGY -->
+<div id="strategy">
+  <div class="sec-hd">
+    <div class="year-no">06</div>
+    <div class="year-name">Strategy</div>
+    <div class="year-cr">For DS / AI jobs</div>
+  </div>
+  <div class="strat-grid">
+    <div class="strat-col">
+      <div class="strat-col-hd">Focus most on</div>
+      <div class="si"><div class="si-dot" style="background:var(--red);"></div>Python — DA 108</div>
+      <div class="si"><div class="si-dot" style="background:var(--red);"></div>ML Fundamentals — DA 261</div>
+      <div class="si"><div class="si-dot" style="background:var(--red);"></div>Deep Learning — DA 302 + DA 326</div>
+      <div class="si"><div class="si-dot" style="background:var(--red);"></div>Statistics + Linear Algebra</div>
+      <div class="si"><div class="si-dot" style="background:var(--red);"></div>All 3 Internships + Capstone</div>
+    </div>
+    <div class="strat-col">
+      <div class="strat-col-hd">Best elective combo</div>
+      <div class="si"><div class="si-dot" style="background:var(--red);"></div>DA 326 — Deep Learning for CV</div>
+      <div class="si"><div class="si-dot" style="background:var(--amber);"></div>DAO 3021 — Hardware-Aware DL</div>
+      <div class="si"><div class="si-dot" style="background:var(--stone);"></div>DA 361 — Finance track (optional)</div>
+    </div>
+    <div class="strat-col">
+      <div class="strat-col-hd">Can deprioritise</div>
+      <div class="si"><div class="si-dot" style="background:var(--ink4);"></div>DA 101 Basic English</div>
+      <div class="si"><div class="si-dot" style="background:var(--ink4);"></div>DA 208 Social Media Tools</div>
+      <div class="si"><div class="si-dot" style="background:var(--ink4);"></div>DA 303 Ethics in AI</div>
+      <div class="si"><div class="si-dot" style="background:var(--ink4);"></div>DA 406 Entrepreneurship</div>
+      <div class="si"><div class="si-dot" style="background:var(--ink4);"></div>DA 202 Java — you know it already</div>
+    </div>
+  </div>
+  <div class="reality">
+    <div class="real-col">
+      <span class="real-icon">📚</span>
+      <div class="real-t">Subjects give knowledge</div>
+      <div class="real-d">The foundation — understand theory so you can apply it in the real world.</div>
+    </div>
+    <div class="real-col">
+      <span class="real-icon">💻</span>
+      <div class="real-t">Projects get you shortlisted</div>
+      <div class="real-d">Recruiters scan GitHub before they ever read your transcript.</div>
+    </div>
+    <div class="real-col">
+      <span class="real-icon">🔥</span>
+      <div class="real-t">Skills get you hired</div>
+      <div class="real-d">What you can do in an interview is what closes the offer.</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="ft-l">IIT Guwahati · BSc DS &amp; AI</div>
+  <div class="ft-r">Priority guide for students</div>
+</footer>
+
+<script>
+const TL={core:'Core',important:'Important',medium:'Medium',low:'Low'};
+const DATA=[
+  {yr:1,lbl:'Trimester I',  tL:10,tP:8, tC:28,courses:[
+    {code:'DA 101',name:'Basic English',              l:3,p:0,c:6, tier:'low'},
+    {code:'DA 102',name:'Data Analysis Basics',       l:2,p:4,c:8, tier:'core'},
+    {code:'DA 103',name:'Introduction to Statistics', l:3,p:0,c:6, tier:'core'},
+    {code:'DA 104',name:'C Programming',              l:2,p:4,c:8, tier:'medium',note:'optional if you know Java'},
+  ]},
+  {yr:1,lbl:'Trimester II', tL:9, tP:8, tC:26,courses:[
+    {code:'DA 105',name:'Linear Algebra',                l:3,p:0,c:6,tier:'core'},
+    {code:'DA 106',name:'Data Science: An Introduction', l:3,p:0,c:6,tier:'core'},
+    {code:'DA 107',name:'Computer System Tools',         l:1,p:4,c:6,tier:'medium'},
+    {code:'DA 108',name:'Python Programming',            l:2,p:4,c:8,tier:'core',star:1},
+  ]},
+  {yr:1,lbl:'Trimester III',tL:11,tP:4, tC:26,courses:[
+    {code:'DA 109',name:'AI Basics',                     l:3,p:0,c:6,tier:'core'},
+    {code:'DA 110',name:'Data Structures',               l:3,p:0,c:6,tier:'core'},
+    {code:'DA 111',name:'Algorithm Design & Analysis',   l:3,p:0,c:6,tier:'core'},
+    {code:'DA 112',name:'Introduction to R',             l:2,p:4,c:8,tier:'medium'},
+  ]},
+  {yr:2,lbl:'Trimester I',  tL:11,tP:7, tC:29,courses:[
+    {code:'DA 201',name:'Relational Database Mgmt Systems',l:3,p:3,c:9,tier:'core'},
+    {code:'DA 202',name:'Java Programming',               l:2,p:4,c:8,tier:'medium',note:'you already know it'},
+    {code:'DA 203',name:'Optimization',                   l:3,p:0,c:6,tier:'core'},
+    {code:'DA 204',name:'Basic Econometrics',             l:3,p:0,c:6,tier:'medium'},
+  ]},
+  {yr:2,lbl:'Trimester II', tL:12,tP:2, tC:26,courses:[
+    {code:'DA 205',name:'Data Mining & Warehousing',      l:3,p:0,c:6,tier:'medium'},
+    {code:'DA 206',name:'Statistical Inferencing',        l:3,p:0,c:6,tier:'core'},
+    {code:'DA 207',name:'Signal and Systems',             l:3,p:0,c:6,tier:'medium'},
+    {code:'DA 208',name:'Social Media Tools & Techniques',l:3,p:2,c:8,tier:'low'},
+  ]},
+  {yr:2,lbl:'Trimester III',tL:12,tP:0, tC:24,courses:[
+    {code:'DA 209',name:'Data Modeling & Visualization',  l:3,p:0,c:6,tier:'core'},
+    {code:'DA 210',name:'Time Series Analysis & Forecasting',l:3,p:0,c:6,tier:'core'},
+    {code:'DA 261',name:'Machine Learning Fundamentals',  l:3,p:0,c:6,tier:'core',star:1},
+    {code:'DA 262',name:'Recommender Systems',            l:3,p:0,c:6,tier:'important'},
+  ]},
+  {yr:3,lbl:'Trimester I',  tL:9, tP:6, tC:24,courses:[
+    {code:'DA 301',name:'Cloud Computing',                l:3,p:0,c:6,tier:'important'},
+    {code:'DA 302',name:'Deep Learning Essentials',       l:3,p:0,c:6,tier:'core',star:1},
+    {code:'DA 3xx',name:'Elective 1',                     l:3,p:0,c:6,tier:'medium'},
+    {code:'DA 377',name:'Internship-I / Term-Project-I',  l:0,p:6,c:6,tier:'core'},
+  ]},
+  {yr:3,lbl:'Trimester II', tL:9, tP:6, tC:24,courses:[
+    {code:'DA 303',name:'Ethics in AI',                   l:3,p:0,c:6,tier:'low'},
+    {code:'DA 3xx',name:'Elective 2',                     l:3,p:0,c:6,tier:'medium'},
+    {code:'DA 3xx',name:'Elective 3',                     l:3,p:0,c:6,tier:'medium'},
+    {code:'DA 378',name:'Internship-II / Term-Project-II',l:0,p:6,c:6,tier:'core'},
+  ]},
+  {yr:3,lbl:'Trimester III',tL:8, tP:6, tC:22,courses:[
+    {code:'DA 304',name:'Soft Skill Enhancement',         l:2,p:0,c:4,tier:'low'},
+    {code:'DA 3xx',name:'Elective 4',                     l:3,p:0,c:6,tier:'medium'},
+    {code:'DA 3xx',name:'Elective 5',                     l:3,p:0,c:6,tier:'medium'},
+    {code:'DA 379',name:'Internship-III / Term-Project-III',l:0,p:6,c:6,tier:'core'},
+  ]},
+  {yr:4,lbl:'Trimester I',  tL:6, tP:12,tC:24,courses:[
+    {code:'DA 401',name:'Big Data Analytics',             l:3,p:0, c:6, tier:'important'},
+    {code:'DA 3xx',name:'Elective 6',                     l:3,p:0, c:6, tier:'medium'},
+    {code:'DA 487',name:'Capstone Project — Phase I',     l:0,p:12,c:12,tier:'core'},
+  ]},
+  {yr:4,lbl:'Trimester II', tL:6, tP:12,tC:24,courses:[
+    {code:'DA 405',name:'Basics of Reinforcement Learning',l:3,p:0,c:6,tier:'core'},
+    {code:'DA 4xx',name:'Elective 7',                     l:3,p:0, c:6,tier:'medium'},
+    {code:'DA 488',name:'Capstone Project — Phase II',    l:0,p:12,c:12,tier:'core'},
+  ]},
+  {yr:4,lbl:'Trimester III',tL:5, tP:12,tC:22,courses:[
+    {code:'DA 406',name:'Entrepreneurship & Startup',     l:2,p:0, c:4, tier:'low'},
+    {code:'DA 4xx',name:'Elective 8',                     l:3,p:0, c:6, tier:'medium'},
+    {code:'DA 489',name:'Capstone Project — Phase III',   l:0,p:12,c:12,tier:'core'},
+  ]},
+];
+
+function mkCourse(c){
+  const star = c.star ? '<span class="star">⭐</span>' : '';
+  const note = c.note ? `<div class="c-note">${c.note}</div>` : '';
+  return `<div class="course tc-${c.tier}" data-tier="${c.tier}" data-name="${c.name.toLowerCase()}" data-code="${c.code.toLowerCase()}">
+    <div class="c-line ln-${c.tier}"></div>
+    <div class="c-info">
+      <div class="c-name">${c.name}${star}</div>
+      <div class="c-meta">${c.code} · ${c.l}L ${c.p}P · ${c.c} cr</div>
+      ${note}
+    </div>
+    <div class="c-tag tag-${c.tier}">${TL[c.tier]}</div>
+  </div>`;
+}
+
+function mkTri(tri){
+  return `<div class="tri-card">
+    <div class="tri-head">
+      <div class="tri-name">${tri.lbl}</div>
+      <div class="tri-cr">${tri.tC} cr</div>
+    </div>
+    <div class="tri-body">${tri.courses.map(mkCourse).join('')}</div>
+    <div class="tri-foot">
+      <div class="tf"><b>${tri.tL}</b> L</div>
+      <div class="tf"><b>${tri.tP}</b> P</div>
+      <div class="tf"><b>${tri.tC}</b> credits</div>
+    </div>
+  </div>`;
+}
+
+[1,2,3,4].forEach(yr => {
+  document.getElementById('g'+yr).innerHTML =
+    DATA.filter(d => d.yr === yr).map(mkTri).join('');
+});
+
+let af = 'all';
+function apply(){
+  const q = document.getElementById('q').value.toLowerCase().trim();
+  let v = 0;
+  document.querySelectorAll('.course').forEach(el => {
+    const ok = (af==='all' || el.dataset.tier===af) && (!q || el.dataset.name.includes(q) || el.dataset.code.includes(q));
+    el.classList.toggle('hidden', !ok);
+    if(ok) v++;
+  });
+  document.getElementById('svis').textContent = v;
+  document.getElementById('vn').textContent = v + ' / 40';
+}
+
+document.getElementById('filters').addEventListener('click', e => {
+  const fp = e.target.closest('.fp[data-f]'); if(!fp) return;
+  af = fp.dataset.f;
+  document.querySelectorAll('.fp[data-f]').forEach(p => p.classList.remove('on'));
+  fp.classList.add('on');
+  apply();
+});
+document.getElementById('q').addEventListener('input', apply);
+</script>
+</body>
+</html>
